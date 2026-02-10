@@ -1,10 +1,9 @@
-# arduino-uart-calculator
-Microcontroller-based calculator with UART communication between PC and Arduino.
 # Arduino UART Rechner
 
-Dieses Projekt ist ein einfacher Rechner, bei dem Rechenausdrücke vom PC über eine serielle Schnittstelle
-an einen Mikrocontroller gesendet werden. Der Mikrocontroller berechnet das Ergebnis und sendet es
-zurück an den PC. Zusätzlich kann das Ergebnis optional auf einem LCD-Display angezeigt werden.
+Dieses Projekt ist ein einfacher Rechner, bei dem Rechenausdrücke vom PC über eine serielle
+Schnittstelle (UART) an einen Mikrocontroller gesendet werden. Der Mikrocontroller berechnet
+das Ergebnis und sendet es zurück an den PC. Optional kann das Ergebnis zusätzlich auf einem
+LCD-Display angezeigt werden.
 
 ## Hardware
 
@@ -18,7 +17,7 @@ zurück an den PC. Zusätzlich kann das Ergebnis optional auf einem LCD-Display 
 - Potentiometer (ca. 10 kΩ) zur Kontrasteinstellung
 - Widerstand (z. B. 220 Ω) für die Hintergrundbeleuchtung
 
-Das LCD-Display ist optional und dient ausschließlich zur Anzeige des Ergebnisses.
+Das LCD-Display ist optional und dient ausschließlich zur Anzeige des berechneten Ergebnisses.
 
 ## Software
 
@@ -28,7 +27,8 @@ Das LCD-Display ist optional und dient ausschließlich zur Anzeige des Ergebniss
 
 ## Serielle Verbindung
 
-Der verwendete serielle Port ist systemspezifisch und muss im Quellcode angepasst werden:
+Der verwendete serielle Port ist systemspezifisch und muss im C++-Quellcode angepasst werden.
+Beispiel unter macOS:
 
 ```cpp
-std::string port = "/dev/cu.usbmodem401301";
+static const char* PORT = "/dev/cu.usbmodem401301";
